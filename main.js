@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         };
                         
                         mediaRecorder.onstop = () => {
-                            const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                            const audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/mp4' });
                             if (audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
                             audioBlobUrl = URL.createObjectURL(audioBlob);
                             playBtn.classList.remove('d-none');
