@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互動連連看遊戲</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Nunito:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ 互動連連看遊戲 ✨</h1>
+            <p>請將上方的句子，拖曳到下方對應編號的對話框中喔！</p>
+        </header>
+        
+        <div class="sentences-container" id="sentences-container">
+            <!-- Draggable sentences will be generated here by JS -->
+        </div>
+
+        <div class="game-board">
+            <!-- 圖片 1 -->
+            <div class="image-wrapper">
+                <img src="1.jpg" alt="Scene 1" onerror="this.src='https://placehold.co/800x600/f0f0f0/cccccc?text=請將圖片命名為+1.jpg+並放入此資料夾'">
+                <div class="drop-zone" data-id="1" style="left: 45%; top: 82%; width: 45%; height: 12%;"></div>
+            </div>
+            
+            <!-- 圖片 2 -->
+            <div class="image-wrapper">
+                <img src="2.jpg" alt="Scene 2" onerror="this.src='https://placehold.co/800x400/f0f0f0/cccccc?text=請將圖片命名為+2.jpg+並放入此資料夾'">
+                <div class="drop-zone" data-id="2" style="left: 5%; top: 85%; width: 40%; height: 12%;"></div>
+                <div class="drop-zone" data-id="3" style="left: 55%; top: 85%; width: 40%; height: 12%;"></div>
+            </div>
+            
+            <!-- 圖片 3 -->
+            <div class="image-wrapper">
+                <img src="3.jpg" alt="Scene 3" onerror="this.src='https://placehold.co/800x400/f0f0f0/cccccc?text=請將圖片命名為+3.jpg+並放入此資料夾'">
+                <div class="drop-zone" data-id="4" style="left: 55%; top: 5%; width: 40%; height: 12%;"></div>
+                <div class="drop-zone" data-id="5" style="left: 60%; top: 83%; width: 38%; height: 12%;"></div>
+            </div>
+            
+            <!-- 圖片 4 -->
+            <div class="image-wrapper">
+                <img src="4.jpg" alt="Scene 4" onerror="this.src='https://placehold.co/800x400/f0f0f0/cccccc?text=請將圖片命名為+4.jpg+並放入此資料夾'">
+                <div class="drop-zone" data-id="6" style="left: 28%; top: 8%; width: 22%; height: 12%;"></div>
+                <div class="drop-zone" data-id="7" style="left: 70%; top: 22%; width: 20%; height: 12%;"></div>
+                <div class="drop-zone" data-id="8" style="left: 8%; top: 80%; width: 40%; height: 12%;"></div>
+                <div class="drop-zone" data-id="9" style="left: 65%; top: 80%; width: 30%; height: 12%;"></div>
+            </div>
+            
+            <!-- 圖片 5 -->
+            <div class="image-wrapper">
+                <img src="5.jpg" alt="Scene 5" onerror="this.src='https://placehold.co/800x400/f0f0f0/cccccc?text=請將圖片命名為+5.jpg+並放入此資料夾'">
+                <div class="drop-zone" data-id="10" style="left: 10%; top: 5%; width: 35%; height: 12%;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🎉 太棒了！恭喜過關！ 🎉</h2>
+            <p>你已經將所有的句子都放對位置了！</p>
+            <button id="restart-btn">再來玩一次</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
