@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dropZones = document.querySelectorAll('.drop-zone');
     const modal = document.getElementById('success-modal');
     const restartBtn = document.getElementById('restart-btn');
+    const listenBtn = document.getElementById('listen-btn');
     
     let draggedItem = null;
 
@@ -24,7 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function initGame() {
         sentencesContainer.innerHTML = '';
         dropZones.forEach(zone => {
-            zone.innerHTML = '';
+            const cards = zone.querySelectorAll('.sentence-card');
+            cards.forEach(card => card.remove());
             zone.classList.remove('filled');
         });
         
@@ -208,6 +210,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     restartBtn.addEventListener('click', initGame);
+    listenBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+    });
 
     // 慶祝紙片特效
     function confettiEffect() {
@@ -235,6 +240,118 @@ document.addEventListener('DOMContentLoaded', () => {
             animation.onfinish = () => confetti.remove();
         }
     }
+
+    // --- 獨立對話框錄音功能實作 ---
+    let activeMediaRecorder = null;
+    let activeRecordBtn = null;
+
+    dropZones.forEach(zone => {
+        // 建立控制面板
+        const controls = document.createElement('div');
+        controls.className = 'dialog-audio-controls';
+        
+        const recordBtn = document.createElement('button');
+        recordBtn.className = 'mini-btn mini-record-btn';
+        recordBtn.innerHTML = '🎤';
+        recordBtn.title = '開始錄音';
+        
+        const playBtn = document.createElement('button');
+        playBtn.className = 'mini-btn mini-play-btn d-none';
+        playBtn.innerHTML = '▶️';
+        playBtn.title = '播放錄音';
+        
+        controls.appendChild(recordBtn);
+        controls.appendChild(playBtn);
+        zone.appendChild(controls);
+
+        let audioBlobUrl = null;
+        let isRecording = false;
+        let currentAudio = null;
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            recordBtn.addEventListener('click', async (e) => {
+                e.stopPropagation(); // 避免觸發 drop zone 其他事件
+                e.preventDefault();
+                
+                if (!isRecording) {
+                    // 若有其他正在錄音的，先停止
+                    if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
+                        activeMediaRecorder.stop();
+                        activeMediaRecorder.stream.getTracks().forEach(t => t.stop());
+                        if (activeRecordBtn) {
+                            activeRecordBtn.classList.remove('recording');
+                            activeRecordBtn.innerHTML = '🎤';
+                        }
+                    }
+
+                    try {
+                        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        const mediaRecorder = new MediaRecorder(stream);
+                        let audioChunks = [];
+                        
+                        mediaRecorder.ondataavailable = event => {
+                            if (event.data.size > 0) audioChunks.push(event.data);
+                        };
+                        
+                        mediaRecorder.onstop = () => {
+                            const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                            if (audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
+                            audioBlobUrl = URL.createObjectURL(audioBlob);
+                            playBtn.classList.remove('d-none');
+                        };
+                        
+                        mediaRecorder.start();
+                        isRecording = true;
+                        activeMediaRecorder = mediaRecorder;
+                        activeRecordBtn = recordBtn;
+                        
+                        recordBtn.innerHTML = '⏹️';
+                        recordBtn.classList.add('recording');
+                        playBtn.classList.add('d-none'); // 錄音時隱藏播放按鈕
+                        
+                    } catch (err) {
+                        console.error('無法存取麥克風:', err);
+                        alert('無法存取麥克風，請確認權限或是否在安全環境下執行。');
+                    }
+                } else {
+                    if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
+                        activeMediaRecorder.stop();
+                        activeMediaRecorder.stream.getTracks().forEach(t => t.stop());
+                    }
+                    isRecording = false;
+                    recordBtn.innerHTML = '🎤';
+                    recordBtn.classList.remove('recording');
+                    activeMediaRecorder = null;
+                    activeRecordBtn = null;
+                }
+            });
+            
+            playBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                if (audioBlobUrl) {
+                    if (currentAudio) {
+                        currentAudio.pause();
+                        currentAudio.currentTime = 0;
+                    }
+                    currentAudio = new Audio(audioBlobUrl);
+                    playBtn.classList.add('playing');
+                    currentAudio.play();
+                    
+                    currentAudio.onended = () => {
+                        playBtn.classList.remove('playing');
+                    };
+                }
+            });
+            
+        } else {
+            recordBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                alert('您的瀏覽器不支援錄音功能。');
+            });
+        }
+    });
 
     // 啟動遊戲
     initGame();

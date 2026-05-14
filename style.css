@@ -51,6 +51,72 @@ header p {
     color: #666;
 }
 
+/* 每個對話框專屬的小型錄音控制區 */
+.dialog-audio-controls {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    display: flex;
+    gap: 5px;
+    z-index: 20;
+}
+
+.mini-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    outline: none;
+}
+
+.mini-btn:hover {
+    transform: translateY(-2px) scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.mini-record-btn {
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+    color: white;
+}
+
+.mini-record-btn.recording {
+    background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+    animation: pulse-red 1.5s infinite;
+}
+
+.mini-play-btn {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.mini-play-btn.playing {
+    animation: pulse-blue 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 65, 108, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(255, 65, 108, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 65, 108, 0); }
+}
+
+@keyframes pulse-blue {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(79, 172, 254, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); }
+}
+
+.d-none {
+    display: none !important;
+}
+
 .sentences-container {
     display: flex;
     flex-wrap: wrap;
@@ -241,8 +307,14 @@ header p {
     color: #555;
 }
 
-#restart-btn {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+#restart-btn, #listen-btn {
     color: white;
     border: none;
     padding: 15px 40px;
@@ -253,7 +325,20 @@ header p {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
+#restart-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
 #restart-btn:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(118, 75, 162, 0.5);
+}
+
+#listen-btn {
+    background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+}
+
+#listen-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 176, 155, 0.5);
 }
